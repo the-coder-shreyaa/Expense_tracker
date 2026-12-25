@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly Report | Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page report-page">
+    <a class="back-link" href="{{ url_for('index', month=month) }}">← Back to Expense Tracker</a>
+    <header class="topbar report-header"><div><p class="eyebrow">SPENDING BREAKDOWN</p><h1>Monthly report</h1><p class="subheading">Category-wise summary for {{ month }}.</p></div><span class="top-icon">₹</span></header>
+    <section class="panel report-panel">
+      <div class="report-total"><span>Total spending</span><strong>₹{{ "%.2f"|format(report_total) }}</strong></div>
+      <div class="table-wrap"><table><thead><tr><th>Category</th><th class="right">Entries</th><th class="right">Amount</th></tr></thead>
+      <tbody>{% for row in rows %}<tr><td><span class="category">{{ row.category }}</span></td><td class="right">{{ row.entries }}</td><td class="right amount">₹{{ "%.2f"|format(row.amount) }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No expenses recorded for this month.</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>
